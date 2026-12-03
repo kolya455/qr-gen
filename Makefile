@@ -7,7 +7,11 @@ HEADERS = stb_image.h stb_image_write.h stb_truetype.h qrcodegen.hpp UbuntuMono_
 all: $(TARGET)
 
 $(TARGET): $(SRC) $(HEADERS)
-	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET) --static
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
+git:
+	git add .
+	git commit -m "Commit by make"
+	git push --set-upstream origin main
 
 clean:
 	mv $(TARGET) $(TARGET).old
